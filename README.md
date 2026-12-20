@@ -142,7 +142,9 @@ Avoid pasting cookies into shell commands: the script documents a hidden-prompt
 alternative. Cookies are bearer credentials and environment variables can be
 visible to local processes and container administrators.
 
-The development Docker image requires an explicit keyring backend. A secure
+The Docker image runs as uid 10001 and requires an explicit keyring backend; a
+`/data` volume written by an older image that ran as root needs
+`chown -R 10001` once. A secure
 backend is recommended. Setting
 `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring` opts into an
 **unencrypted** file on the mounted `/data` volume; anyone who can read that
@@ -189,7 +191,7 @@ Create a tag called "Business Expenses" in red
 | `get_aggregate_snapshots` | Daily aggregate net value | read |
 | `get_institutions` | Get connected institutions | read |
 | `get_account_type_options` | Get valid account types | read |
-| `refresh_accounts` | Request account data refresh | read |
+| `refresh_accounts` | Request account data refresh from every linked institution (can trigger bank MFA prompts; requires `--enable-write`) | write |
 | `create_manual_account` | Create manual account | write |
 | `update_account` | Update account settings | write |
 | `delete_account` | Delete an account | write |

@@ -185,11 +185,11 @@ async def test_update_transaction_clear_goal_conflict(mcp_write_client, mock_mon
 # ===================================================================
 
 
-async def test_refresh_accounts_empty(mcp_client, mock_monarch_client):
+async def test_refresh_accounts_empty(mcp_write_client, mock_monarch_client):
     mock_monarch_client.get_accounts.return_value = {"accounts": []}
 
     result = json.loads(
-        (await mcp_client.call_tool("refresh_accounts")).content[0].text
+        (await mcp_write_client.call_tool("refresh_accounts")).content[0].text
     )
 
     assert "error" in result

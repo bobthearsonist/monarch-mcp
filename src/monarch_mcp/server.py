@@ -609,7 +609,10 @@ async def delete_transaction(transaction_id: str) -> str:
     return json.dumps({"deleted": True, "transaction_id": transaction_id}, indent=2)
 
 
-@mcp.tool()
+# Gated like the write tools: it changes nothing in Monarch's data, but it makes
+# Monarch re-sync every linked institution, which can trigger bank MFA prompts or
+# lockouts, so an unauthenticated reader must not be able to call it.
+@mcp.tool(enabled=_WRITE_ENABLED)
 @_handle_mcp_errors("refreshing accounts")
 async def refresh_accounts() -> str:
     """Request account data refresh from financial institutions."""
